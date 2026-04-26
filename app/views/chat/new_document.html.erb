@@ -1,0 +1,54 @@
+<h1>Add New Document</h1>
+
+<%= form_with url: create_document_chat_path, method: :post, local: true do |form| %>
+  <div>
+    <%= form.label :title, "Document Title:" %>
+    <%= form.text_field :title, class: "input-field", placeholder: "Enter document title" %>
+  </div>
+
+  <div>
+    <%= form.label :content, "Document Content:" %>
+    <%= form.text_area :content, class: "input-field", rows: 10, placeholder: "Enter document content" %>
+  </div>
+
+  <div>
+    <%= form.submit "Add Document", class: "submit-button" %>
+  </div>
+<% end %>
+
+<div>
+  <%= link_to "Back to Chat", chat_index_path, class: "back-link" %>
+</div>
+
+<style>
+  .input-field {
+    width: 100%;
+    max-width: 500px;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-sizing: border-box;
+  }
+  .submit-button {
+    background-color: #007bff;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+  }
+  .submit-button:hover {
+    background-color: #0056b3;
+  }
+  .back-link {
+    display: inline-block;
+    margin-top: 20px;
+    color: #007bff;
+    text-decoration: none;
+  }
+  .back-link:hover {
+    text-decoration: underline;
+  }
+</style>
